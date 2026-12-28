@@ -77,19 +77,17 @@ main{min-height:68vh}.page{display:flow-root;scroll-margin-top:16px}.navbtn{text
 body.game-in-view #companion{visibility:hidden}
 #game:focus-visible{outline:3px solid #517fa7;outline-offset:3px}
 
-/* A subtle, touch-only sparkle trail while the page scrolls. */
+/* Sparkles triggered by actual scrolling, with a touch-following accent. */
 #scrollSparkles{position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;user-select:none}
-.scroll-sparkle{position:absolute;left:0;top:0;line-height:1;color:#fff2a0;text-shadow:0 0 2px #b68217,1px 1px 0 #b68217,-1px -1px 0 #b68217,0 0 8px #ffce46,0 0 18px #ffd85a;opacity:0;animation:scrollSparkle 1s ease-out forwards;will-change:transform,opacity}
-.scroll-sparkle.white{color:#fff;text-shadow:0 0 2px #437dba,1px 1px 0 #437dba,-1px -1px 0 #437dba,0 0 9px #6bbdff,0 0 18px #6bbdff}
+.scroll-sparkle{position:absolute;line-height:1;font-weight:800;color:#fff2a0;text-shadow:0 0 2px #a66a09,1px 1px 0 #a66a09,-1px -1px 0 #a66a09,0 0 10px #ffbb25,0 0 20px #ffc84b;opacity:0;animation:scrollSparkle 1.25s ease-out forwards;will-change:transform,opacity}
+.scroll-sparkle.white{color:#fff;text-shadow:0 0 2px #3977b8,1px 1px 0 #3977b8,-1px -1px 0 #3977b8,0 0 10px #59b2ff,0 0 20px #59b2ff}
 @keyframes scrollSparkle{
-  0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(-12deg)}
-  14%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(8deg)}
-  43%{opacity:1}
-  58%{opacity:.9}
-  100%{opacity:0;transform:translate(calc(-50% + var(--drift)),calc(-50% - 28px)) scale(.55) rotate(35deg)}
+  0%{opacity:.85;transform:translate(-50%,-50%) scale(.65) rotate(-10deg)}
+  15%,42%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(8deg)}
+  64%{opacity:.8}
+  100%{opacity:0;transform:translate(calc(-50% + var(--drift)),calc(-50% + var(--rise))) scale(.55) rotate(30deg)}
 }
-@media(prefers-reduced-motion:reduce){#scrollSparkles{display:none}}
-
+@media(prefers-reduced-motion:reduce){.scroll-sparkle{animation:none!important;opacity:.9;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -184,50 +182,61 @@ body.game-in-view #companion{visibility:hidden}
 // star-shaped cursor
 const cursor=document.getElementById('starCursor');document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.addEventListener('mousedown',()=>cursor.textContent='✧');document.addEventListener('mouseup',()=>cursor.textContent='✦');
 
-// Soft little stars appear near the touch point only as the page actually scrolls.
+// Scroll sparkle effect for all inputs, including touch, wheel, keyboard and inertia.
 (()=>{
  const layer=document.getElementById('scrollSparkles');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let touch=null,lastEmit=-Infinity,lastScroll=window.scrollY;
- function emitNearTouch(){
-  const now=performance.now();
-  if(reduced.matches||!touch||now-touch.time>650||now-lastEmit<55)return;
-  lastEmit=now;
-  sparkle(touch.x+(Math.random()*96-48),touch.y+(Math.random()*72-36));
-  sparkle(touch.x+(Math.random()<.5?-46:46),touch.y+26,true);
- }
- const noteTouch=(e)=>{
-  if(!touch||e.touches.length!==1){touch=null;return}
-  const p=e.touches[0];
-  touch.x=p.clientX;touch.y=p.clientY;touch.time=performance.now();
-  if(Math.abs(touch.y-touch.startY)>8)emitNearTouch();
- };
- document.addEventListener('touchstart',e=>{
-  if(e.touches.length!==1||e.target.closest('#companion,.touchkeys,#start')){touch=null;return}
-  const p=e.touches[0];touch={x:p.clientX,y:p.clientY,startY:p.clientY,time:performance.now()};
- },{passive:true});
- document.addEventListener('touchmove',noteTouch,{passive:true});
- document.addEventListener('touchend',e=>{if(touch){touch.time=performance.now()}},{passive:true});
- document.addEventListener('touchcancel',()=>{if(touch)touch.time=performance.now()},{passive:true});
- function sparkle(x,y,white=false){
-  if(layer.children.length>=32)layer.firstElementChild.remove();
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function sparkle(x,y,white=false,big=false,dir=1){
+  while(layer.children.length>=42)layer.firstElementChild.remove();
   const el=document.createElement('span');
   el.className='scroll-sparkle'+(white?' white':'');
   el.textContent=white?'✧':'✦';
-  el.style.left=Math.max(8,Math.min(innerWidth-8,x))+'px';
-  el.style.top=Math.max(8,Math.min(innerHeight-8,y))+'px';
-  el.style.fontSize=(white?19+Math.random()*9:26+Math.random()*12)+'px';
-  el.style.setProperty('--drift',(Math.random()*32-16)+'px');
+  el.style.left=Math.max(16,Math.min(innerWidth-16,x))+'px';
+  el.style.top=Math.max(16,Math.min(innerHeight-16,y))+'px';
+  el.style.fontSize=(big?rand(31,44):rand(20,29))+'px';
+  el.style.setProperty('--drift',rand(-36,36)+'px');
+  el.style.setProperty('--rise',(-dir*rand(30,60))+'px');
   layer.appendChild(el);
   el.addEventListener('animationend',()=>el.remove(),{once:true});
-  setTimeout(()=>el.remove(),1200);
+  setTimeout(()=>el.remove(),reduced.matches?420:1450);
  }
+ function burst(dir=1){
+  const now=performance.now();
+  if(now-lastEmit<(reduced.matches?250:115))return;
+  lastEmit=now;
+  const w=innerWidth,h=innerHeight,edge=Math.max(24,Math.min(100,w*.15));
+  // Keep most particles near both sides so headings and text stay readable.
+  const y=rand(h*.2,h*.8);
+  sparkle(rand(22,edge),y,false,true,dir);
+  sparkle(w-rand(22,edge),rand(h*.18,h*.82),true,true,dir);
+  if(!reduced.matches){
+   if(touch&&now-touch.time<800){
+    // Offset the effect so it is not hidden directly under the finger.
+    const side=touch.x<w/2?1:-1;
+    sparkle(touch.x+side*rand(42,65),touch.y+rand(-40,40),false,true,dir);
+   }else sparkle(rand(w*.25,w*.75),rand(h*.24,h*.76),false,false,dir);
+  }
+ }
+ document.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||e.target.closest('#companion,.touchkeys,#start')){touch=null;return}
+  const p=e.touches[0];touch={x:p.clientX,y:p.clientY,time:performance.now()};
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+  if(!touch||e.touches.length!==1)return;
+  const p=e.touches[0],dy=p.clientY-touch.y;
+  touch={x:p.clientX,y:p.clientY,time:performance.now()};
+  // Also respond to a swipe if the browser batches its scrolling events.
+  if(Math.abs(dy)>3)burst(dy<0?1:-1);
+ },{passive:true});
+ document.addEventListener('touchend',()=>{if(touch)touch.time=performance.now()},{passive:true});
+ document.addEventListener('touchcancel',()=>{if(touch)touch.time=performance.now()},{passive:true});
  window.addEventListener('scroll',()=>{
-  const y=window.scrollY,delta=Math.abs(y-lastScroll);lastScroll=y;
-  if(delta>=1)emitNearTouch();
+  const y=window.scrollY,delta=y-lastScroll;lastScroll=y;
+  if(Math.abs(delta)>=1)burst(delta>0?1:-1);
  },{passive:true});
 })();
-
 // Single-page navigation uses native anchor links.
 // game
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
