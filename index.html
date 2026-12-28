@@ -17,7 +17,7 @@
 .twinkle{position:absolute;color:#fff7c8;text-shadow:2px 2px #8bb3d5;animation:blink 2s steps(2) infinite}.t1{left:13%;top:25%;font-size:24px}.t2{right:13%;top:48%;font-size:20px;animation-delay:.8s}.t3{left:60%;top:10%;font-size:18px;animation-delay:1.3s}@keyframes blink{50%{opacity:.3;transform:scale(.75)}}
 .shell{width:min(1050px,93%);margin:auto;padding:24px 0 55px}.header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.brand{font:10px 'Press Start 2P';line-height:1.8;color:#fff;text-shadow:2px 2px #6d9ac1}
 nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.navbtn,.action{border:2px solid white;background:#ffffffc9;color:#587fa4;padding:10px 14px;border-radius:14px;font-weight:800;box-shadow:0 4px 0 #9fc1df;cursor:none;transition:.2s}.navbtn:hover,.navbtn.active,.action:hover{background:#fff;transform:translateY(-2px)}.navbtn.active{color:#fff;background:#78a8d1}.navbtn span{margin-right:5px}
-main{min-height:68vh}.page{display:none;animation:appear .35s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main{min-height:68vh}.page{display:flow-root;scroll-margin-top:16px}.navbtn{text-decoration:none;font-size:14px;display:inline-flex;align-items:center}.page+.page{margin-top:20px}
 .panel{background:#ffffffd9;border:3px solid #fff;border-radius:26px;padding:clamp(20px,4vw,36px);box-shadow:0 14px 35px #638db52a;margin:18px 0;position:relative;overflow:hidden}.panel:after{content:"";position:absolute;inset:8px;border:1px dashed #b7d2e9;border-radius:19px;pointer-events:none}
 .eyebrow{font:9px 'Press Start 2P';color:#9bb8d2;letter-spacing:1px;line-height:2}.title{font-size:clamp(28px,5vw,46px);color:#5b89b2;margin:10px 0 8px;letter-spacing:2px}.subtitle{color:#87a7c4;letter-spacing:2px;font-weight:600}.copy{line-height:2;font-size:15px;color:#607e9d;max-width:720px}.center{text-align:center}.center .copy{margin:14px auto}
 .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:25px;align-items:center;min-height:430px}.pixel-frame{background:#e9f5ff;border:4px solid white;box-shadow:0 7px 0 #a9c9e4;border-radius:24px;padding:20px;display:grid;place-items:center;min-height:300px}.girl{width:min(240px,80%);height:auto;image-rendering:pixelated;filter:drop-shadow(4px 6px 0 #9cb9d4)}
@@ -74,7 +74,8 @@ main{min-height:68vh}.page{display:none;animation:appear .35s ease}.page.active{
   .cloud-avatar-art{transform:scale(.9)}
 }
 #companionSprite:focus-visible,.navbtn:focus-visible,.action:focus-visible,.touchkeys button:focus-visible{outline:3px solid #517fa7;outline-offset:3px}
-body:has(#gamepage.active) #companion{visibility:hidden}
+body.game-in-view #companion{visibility:hidden}
+#game:focus-visible{outline:3px solid #517fa7;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -83,14 +84,14 @@ body:has(#gamepage.active) #companion{visibility:hidden}
 <div class="shell">
 <header class="header"><div class="brand">FISH'S<br>CLOUD WORLD ✦</div>
 <nav aria-label="主選單">
-<button class="navbtn active" data-page="home"><span>⌂</span>首頁</button>
-<button class="navbtn" data-page="idea"><span>✧</span>設計理念</button>
-<button class="navbtn" data-page="gamepage"><span>🎮</span>遊戲互動</button>
-<button class="navbtn" data-page="about"><span>♡</span>關於我</button>
-<button class="navbtn" data-page="contact"><span>✉</span>聯繫方式</button>
+<a class="navbtn" href="#home"><span>⌂</span>首頁</a>
+<a class="navbtn" href="#idea"><span>✧</span>設計理念</a>
+<a class="navbtn" href="#gamepage"><span>🎮</span>遊戲互動</a>
+<a class="navbtn" href="#about"><span>♡</span>關於我</a>
+<a class="navbtn" href="#contact"><span>✉</span>聯繫方式</a>
 </nav></header>
 <main>
-<section class="page active" id="home">
+<section class="page" id="home">
 <div class="panel hero">
 <div class="pixel-frame cloud-avatar" aria-label="由許多像素雲朵組成的大頭貼">
 <div class="cloud-avatar-art"><span>☁</span><span>☁</span><span>☁</span><span>☁</span><span>☁</span><span>☁</span><i>✦</i><b>☁</b></div>
@@ -117,9 +118,9 @@ body:has(#gamepage.active) #companion{visibility:hidden}
 <section class="page" id="gamepage">
 <div class="panel"><div class="sectiontitle"><div class="iconbox">🎮</div><div><h2>雲朵跳跳樂</h2><small>CLOUD HOP ADVENTURE</small></div></div>
 <p class="copy">陪小魚一起在天空冒險！跳過迎面而來的雲朵和星星，看看你能得到幾分。碰到障礙物就會結束遊戲，按重新開始再挑戰一次吧！</p>
-<div class="gamebox"><canvas id="game" width="800" height="310" aria-label="像素風跳躍遊戲"></canvas></div>
+<div class="gamebox"><canvas id="game" tabindex="0" width="800" height="310" aria-label="像素風跳躍遊戲"></canvas></div>
 <div class="gamebar"><div class="score">⭐ 分數：<span id="score">0</span>　｜　最高紀錄：<span id="best">0</span>　｜　速度：<span id="speed">1.0×</span></div><button class="action" id="start">▶ 開始遊戲</button></div>
-<p class="help">⌨️ 鍵盤操作：按「↑」或「↓」都可以跳躍，也可以按空白鍵。手機及平板可使用下方按鈕，或輕觸遊戲畫面。每獲得 1 分，雲朵與星星就會加速，努力刷新紀錄！</p>
+<p class="help">⌨️ 鍵盤操作：開始遊戲後按「↑」或「↓」都可以跳躍，也可以按空白鍵。手機及平板可使用下方按鈕，或輕觸遊戲畫面。每獲得 1 分，雲朵與星星就會加速，努力刷新紀錄！</p>
 <div class="touchkeys"><button id="jumpUp">↑ 跳躍</button><button id="jumpDown">↓ 跳躍</button></div>
 </div></section>
 <section class="page" id="about">
@@ -167,9 +168,7 @@ body:has(#gamepage.active) #companion{visibility:hidden}
 <script>
 // star-shaped cursor
 const cursor=document.getElementById('starCursor');document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.addEventListener('mousedown',()=>cursor.textContent='✧');document.addEventListener('mouseup',()=>cursor.textContent='✦');
-// five-page navigation
-const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.navbtn')];
-nav.forEach(btn=>btn.addEventListener('click',()=>{nav.forEach(n=>n.classList.toggle('active',n===btn));pages.forEach(p=>p.classList.toggle('active',p.id===btn.dataset.page));window.scrollTo({top:0,behavior:'smooth'});if(btn.dataset.page==='gamepage'&&!gameStarted)drawIdle();}));
+// Single-page navigation uses native anchor links.
 // game
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),speedEl=document.getElementById('speed'),startBtn=document.getElementById('start');
@@ -202,9 +201,15 @@ function endGame(){running=false;cancelAnimationFrame(raf);startBtn.textContent=
 function loop(){if(!running)return;frame++;drawBackground();if(frame%88===0)addObstacle();player.vy+=.62;player.y+=player.vy;if(player.y>=212){player.y=212;player.vy=0;player.onGround=true}pixelGirl(player.x,player.y);
 for(let o of obstacles){o.x-=speed;if(o.type==='star')drawStar(o.x,o.y,.95);else drawCloud(o.x,o.y,.95);if(!o.passed&&o.x+o.w<player.x){o.passed=true;score++;scoreEl.textContent=score;updateSpeed()}if(hit({x:player.x,y:player.y,w:42,h:80},o)){endGame();return}}
 obstacles=obstacles.filter(o=>o.x>-100);ctx.fillStyle='#527fa9';ctx.font='bold 15px sans-serif';ctx.fillText('FISH  ✦  SKY RUN',20,28);raf=requestAnimationFrame(loop)}
-function startGame(){cancelAnimationFrame(raf);running=true;gameStarted=true;score=0;frame=0;updateSpeed();obstacles=[];player.y=212;player.vy=0;player.onGround=true;scoreEl.textContent=0;startBtn.textContent='遊戲進行中…';loop()}
+function startGame(){cancelAnimationFrame(raf);running=true;gameStarted=true;score=0;frame=0;updateSpeed();obstacles=[];player.y=212;player.vy=0;player.onGround=true;scoreEl.textContent=0;startBtn.textContent='遊戲進行中…';canvas.focus({preventScroll:true});loop()}
 canvas.addEventListener('click',()=>{if(!running)startGame();else jump()});startBtn.addEventListener('click',startGame);document.getElementById('jumpUp').addEventListener('click',jump);document.getElementById('jumpDown').addEventListener('click',jump);
-document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown',' ','Spacebar'].includes(e.key)){if(document.getElementById('gamepage').classList.contains('active')){e.preventDefault();jump()}}});
+// Capture jump keys only when the game canvas has focus, so the long page remains scrollable.
+canvas.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown',' ','Spacebar'].includes(e.key)){e.preventDefault();if(!running)startGame();else jump()}});
+const gameSection=document.getElementById('gamepage');
+if('IntersectionObserver' in window){
+  const gameObserver=new IntersectionObserver(entries=>{document.body.classList.toggle('game-in-view',entries[0].isIntersecting)}, {threshold:0});
+  gameObserver.observe(gameSection);
+}
 
 // Floating companion: drag anywhere in the viewport; a click cycles through dialogue.
 (()=>{
