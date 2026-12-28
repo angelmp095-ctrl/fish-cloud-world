@@ -138,6 +138,25 @@ body.game-in-view #companion{visibility:hidden}
 .guest-empty[hidden]{display:none}.guest-empty{text-align:center;color:#6e89a8;font-size:14px;padding:20px 12px;border:1px dashed #c7dcee;border-radius:14px}
 @media(max-width:560px){.inspiration-grid{grid-template-columns:1fr;gap:13px}.fortune-art{min-height:155px}.fortune-ticket{height:116px;width:80px}.flip-inner{min-height:126px}.flip-card.wide{grid-column:auto}.guest-form .form-foot{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.flip-inner{transform:none!important;transition:none!important}.flip-back{transform:none;visibility:hidden}.flip-card[aria-pressed=true] .flip-front{visibility:hidden}.flip-card[aria-pressed=true] .flip-back{visibility:visible}}
+
+/* Cloud runner HUD and responsive controls */
+.runner-hud{display:grid;gap:8px;margin:12px 0 14px}
+.health-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:800;color:#567ba4}
+.health-head span:first-child{display:flex;align-items:center;gap:6px}
+.health-track{height:20px;border:2px solid white;border-radius:999px;padding:3px;background:#dce7f6;box-shadow:inset 0 1px 3px #92a8c43b,0 2px 0 #c2d8ee;overflow:hidden}
+.health-fill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#91badf,#a8dddf,#c6edcf);box-shadow:inset 0 2px 0 #ffffff7a;transition:width .12s linear,background .2s}
+.health-fill.low{background:linear-gradient(90deg,#e79dab,#f6c6ae)}
+.runner-info{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.runner-chip{font-size:12px;line-height:1.5;color:#5b7d9e;border:1px solid white;background:#f1f7ff;border-radius:999px;padding:5px 10px}
+.game-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#pauseGame{min-height:42px}
+#pauseGame:disabled{opacity:.45;cursor:default}
+.touchkeys.runner-keys{display:flex;gap:10px}
+.runner-keys button{flex:1;min-width:0;min-height:52px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 3px 0 #bad3ea}
+.runner-keys button[aria-pressed=true],.runner-keys button:active{background:#d9e5ff;transform:translateY(2px);box-shadow:0 1px 0 #bad3ea}
+.runner-keys button small{display:block;font-size:11px;font-weight:600;margin-top:3px}
+#runnerStatus{min-height:1.6em;margin:8px 0 0;text-align:center;font-weight:700;color:#6388ab}
+@media(max-width:480px){.runner-keys button{padding:10px 4px}.health-track{height:22px}.game-controls{width:100%}.game-controls .action{flex:1}.runner-chip{font-size:11px;padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -190,11 +209,13 @@ body.game-in-view #companion{visibility:hidden}
 </section>
 <section class="page" id="gamepage">
 <div class="panel"><div class="sectiontitle"><div class="iconbox">🎮</div><div><h2>雲朵跳跳樂</h2><small>CLOUD HOP ADVENTURE</small></div></div>
-<p class="copy">陪小魚一起在天空冒險！跳過迎面而來的雲朵和星星，看看你能得到幾分。碰到障礙物就會結束遊戲，按重新開始再挑戰一次吧！</p>
-<div class="gamebox"><canvas id="game" tabindex="0" width="800" height="310" aria-label="像素風跳躍遊戲"></canvas></div>
-<div class="gamebar"><div class="score">⭐ 分數：<span id="score">0</span>　｜　最高紀錄：<span id="best">0</span>　｜　速度：<span id="speed">1.0×</span></div><button class="action" id="start">▶ 開始遊戲</button></div>
-<p class="help">⌨️ 鍵盤操作：開始遊戲後按「↑」或「↓」都可以跳躍，也可以按空白鍵。手機及平板可使用下方按鈕，或輕觸遊戲畫面。每獲得 1 分，雲朵與星星就會加速，努力刷新紀錄！</p>
-<div class="touchkeys"><button id="jumpUp">↑ 跳躍</button><button id="jumpDown">↓ 跳躍</button></div>
+<p class="copy">陪小魚一起在天空冒險！生命值會隨時間消耗，吃到棒棒糖就能補血。跳過尖柱、雲朵和星星，遇到低橋時記得蹲低身體！</p>
+<div class="runner-hud"><div class="health-head"><span>♡ 生命值 HP</span><span id="healthText">100 / 100</span></div><div class="health-track" id="healthBar" role="progressbar" aria-label="遊戲生命值" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="healthFill" class="health-fill"></div></div></div>
+<div class="gamebox"><canvas id="game" tabindex="0" width="800" height="310" aria-label="像素風跑酷遊戲，向上鍵跳躍、向下鍵蹲下"></canvas></div>
+<div class="gamebar"><div class="score">⭐ 分數：<span id="score">0</span>　｜　最高紀錄：<span id="best">0</span>　｜　速度：<span id="speed">1.0×</span></div><div class="game-controls"><button class="action" id="start">▶ 開始遊戲</button><button class="action" id="pauseGame" disabled>Ⅱ 暫停</button></div></div>
+<div class="runner-info"><span class="runner-chip">🍭 棒棒糖 +25 HP</span><span class="runner-chip">↓ 低橋：蹲下</span><span class="runner-chip">↑ 尖柱：跳躍</span><span class="runner-chip">♡ 碰撞 -25 HP</span></div>
+<div class="touchkeys runner-keys"><button type="button" id="jumpUp">↑ 跳躍<small>點一下</small></button><button type="button" id="jumpDown" aria-pressed="false">↓ 蹲下<small>按住不放</small></button></div>
+<p class="help">⌨️ 鍵盤：↑ 或空白鍵跳躍、按住 ↓ 蹲下。手機或平板請使用上方按鈕。生命值耗盡即結束；成功通過障礙物可得分並加速。</p><p id="runnerStatus" class="help" role="status">準備好就開始冒險吧！</p>
 </div></section>
 <section class="page" id="about">
 <div class="panel"><div class="sectiontitle"><div class="iconbox">♡</div><div><h2>關於我</h2><small>ABOUT FISH</small></div></div>
@@ -376,15 +397,20 @@ document.querySelectorAll('.flip-card').forEach(card=>card.addEventListener('cli
 })();
 
 // Single-page navigation uses native anchor links.
-// game
+// Cloud runner adventure
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
-const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),speedEl=document.getElementById('speed'),startBtn=document.getElementById('start');
-const BASE_SPEED=4,SPEED_PER_POINT=.4;
-let running=false,gameStarted=false,score=0,best=readBest(),frame=0,speed=BASE_SPEED,obstacles=[],raf=0;
-function updateSpeed(){speed=BASE_SPEED+score*SPEED_PER_POINT;speedEl.textContent=(speed/BASE_SPEED).toFixed(1)+"×"}
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),speedEl=document.getElementById('speed'),startBtn=document.getElementById('start'),pauseBtn=document.getElementById('pauseGame'),jumpBtn=document.getElementById('jumpUp'),crouchBtn=document.getElementById('jumpDown');
+const hpText=document.getElementById('healthText'),hpFill=document.getElementById('healthFill'),hpBar=document.getElementById('healthBar'),runnerStatus=document.getElementById('runnerStatus');
+const BASE_SPEED=4,SPEED_PER_POINT=.4,MAX_SPEED=14,GROUND=276,HP_DRAIN=2.5,CANDY_HEAL=25,HIT_DAMAGE=25;
+let running=false,paused=false,score=0,best=readBest(),frame=0,speed=BASE_SPEED,health=100,obstacles=[],raf=0,lastTime=0,spawnIndex=0,flash=0,healFlash=0,shownHP=-1,held=false,reason='';
+function readBest(){try{return Number(localStorage.getItem('fishCloudBest')||0)||0}catch{return 0}}
 bestEl.textContent=best;
-function readBest(){try{return Number(localStorage.getItem('fishCloudBest')||0)}catch{return 0}}
-const player={x:105,y:220,w:42,h:64,vy:0,onGround:true};
+const player={x:105,y:GROUND-79,w:42,h:79,vy:0,onGround:true};
+function updateSpeed(){speed=Math.min(MAX_SPEED,BASE_SPEED+score*SPEED_PER_POINT);speedEl.textContent=(speed/BASE_SPEED).toFixed(1)+"×"}
+function updateHealth(){const hp=Math.ceil(Math.max(0,health));if(hp===shownHP)return;shownHP=hp;hpText.textContent=hp+' / 100';hpFill.style.width=hp+'%';hpFill.classList.toggle('low',hp<=30);hpBar.setAttribute('aria-valuenow',String(hp))}
+function setCrouch(value){held=value;crouchBtn.setAttribute('aria-pressed',String(value))}
+function playerBox(){return {x:player.x+5,y:player.onGround&&held?GROUND-35:player.y+5,w:33,h:player.onGround&&held?34:74}}
+function intersects(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function pixelGirl(x,y){
  // pixel chibi girl: hair, face, blue lolita dress, white tights, mary janes
  const r=(c,dx,dy,w,h)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x+dx),Math.round(y+dy),w,h)};
@@ -399,23 +425,54 @@ function pixelGirl(x,y){
 }
 function drawCloud(x,y,s=1){ctx.fillStyle='#fff';ctx.fillRect(x+8*s,y+12*s,42*s,16*s);ctx.fillRect(x+18*s,y+3*s,18*s,17*s);ctx.fillRect(x+34*s,y,20*s,22*s);ctx.fillStyle='#d5e9fa';ctx.fillRect(x+10*s,y+26*s,38*s,3*s)}
 function drawStar(x,y,s=1){ctx.fillStyle='#fff1a9';ctx.fillRect(x+8*s,y,8*s,24*s);ctx.fillRect(x,y+8*s,24*s,8*s);ctx.fillRect(x+4*s,y+4*s,16*s,16*s);ctx.fillStyle='#fff';ctx.fillRect(x+8*s,y+8*s,8*s,8*s)}
-function drawBackground(){ctx.clearRect(0,0,800,310);ctx.fillStyle='#d7ecff';ctx.fillRect(0,0,800,310);ctx.fillStyle='#c6e2f8';for(let i=0;i<8;i++){let x=(i*137-frame*.35)%900;drawCloud(x,30+(i%3)*35,.55)}ctx.fillStyle='#a8cbe9';ctx.fillRect(0,276,800,34);ctx.fillStyle='#fff';for(let x=0;x<800;x+=24)ctx.fillRect(x,276,12,3);ctx.fillStyle='#8fb8dc';ctx.fillRect(0,284,800,3)}
-function drawIdle(){drawBackground();pixelGirl(105,204);drawCloud(430,214,1.3);drawStar(650,200,1.1);ctx.fillStyle='#527fa9';ctx.font='bold 18px sans-serif';ctx.fillText('按「開始遊戲」展開雲端冒險！',260,160);ctx.font='13px sans-serif';ctx.fillText('↑ / ↓ / 空白鍵：跳躍',300,185)}
-function jump(){if(!running){if(!gameStarted)startGame();return}if(player.onGround){player.vy=-13.5;player.onGround=false}}
-function addObstacle(){let star=Math.random()>.48;obstacles.push({x:830,y:star?214:225,w:star?28:62,h:star?28:35,type:star?'star':'cloud',passed:false})}
-function hit(a,b){return a.x+7<b.x+b.w-7&&a.x+a.w-7>b.x+7&&a.y+9<b.y+b.h-5&&a.y+a.h-4>b.y+5}
-function endGame(){running=false;cancelAnimationFrame(raf);startBtn.textContent='↻ 再玩一次';if(score>best){best=score;try{localStorage.setItem('fishCloudBest',best)}catch{};bestEl.textContent=best}ctx.fillStyle='#456987';ctx.font='bold 30px sans-serif';ctx.fillText('冒險結束！',320,135);ctx.font='bold 17px sans-serif';ctx.fillText('本次分數：'+score,340,168);ctx.font='14px sans-serif';ctx.fillText('按「再玩一次」繼續挑戰',300,195)}
-function loop(){if(!running)return;frame++;drawBackground();if(frame%88===0)addObstacle();player.vy+=.62;player.y+=player.vy;if(player.y>=212){player.y=212;player.vy=0;player.onGround=true}pixelGirl(player.x,player.y);
-for(let o of obstacles){o.x-=speed;if(o.type==='star')drawStar(o.x,o.y,.95);else drawCloud(o.x,o.y,.95);if(!o.passed&&o.x+o.w<player.x){o.passed=true;score++;scoreEl.textContent=score;updateSpeed()}if(hit({x:player.x,y:player.y,w:42,h:80},o)){endGame();return}}
-obstacles=obstacles.filter(o=>o.x>-100);ctx.fillStyle='#527fa9';ctx.font='bold 15px sans-serif';ctx.fillText('FISH  ✦  SKY RUN',20,28);raf=requestAnimationFrame(loop)}
-function startGame(){cancelAnimationFrame(raf);running=true;gameStarted=true;score=0;frame=0;updateSpeed();obstacles=[];player.y=212;player.vy=0;player.onGround=true;scoreEl.textContent=0;startBtn.textContent='遊戲進行中…';canvas.focus({preventScroll:true});loop()}
-canvas.addEventListener('click',()=>{if(!running)startGame();else jump()});startBtn.addEventListener('click',startGame);document.getElementById('jumpUp').addEventListener('click',jump);document.getElementById('jumpDown').addEventListener('click',jump);
-// Capture jump keys only when the game canvas has focus, so the long page remains scrollable.
-canvas.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown',' ','Spacebar'].includes(e.key)){e.preventDefault();if(!running)startGame();else jump()}});
+
+function crouchingGirl(x){const y=GROUND-36,r=(c,dx,dy,w,h)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x+dx),y+dy,w,h)};
+ r('#514b5d',5,1,30,20);r('#f7dcd7',10,8,24,15);r('#514b5d',5,2,28,7);r('#fff',15,12,5,4);r('#53647d',17,12,3,4);r('#fff',27,12,5,4);r('#53647d',29,12,3,4);r('#e9aeba',11,19,5,3);r('#a9d2f3',1,1,8,7);r('#c6e2fa',6,23,34,10);r('#fff',4,31,36,4);r('#4c5064',13,33,13,3);r('#4c5064',29,33,13,3)}
+function drawBackground(){ctx.clearRect(0,0,800,310);const sky=ctx.createLinearGradient(0,0,0,310);sky.addColorStop(0,'#c6e5ff');sky.addColorStop(1,'#eef8ff');ctx.fillStyle=sky;ctx.fillRect(0,0,800,310);for(let i=0;i<8;i++){let x=((i*137-frame*.6)%900+900)%900-55;drawCloud(x,35+(i%3)*34,.55)}ctx.fillStyle='#a8cbe9';ctx.fillRect(0,276,800,34);ctx.fillStyle='#fff';for(let x=-((frame*speed)%24);x<800;x+=24)ctx.fillRect(x,276,12,3);ctx.fillStyle='#8fb8dc';ctx.fillRect(0,284,800,3)}
+function drawCandy(x,y){const cx=x+18,cy=y+14;ctx.fillStyle='#af9ac6';ctx.fillRect(cx-2,cy+12,4,22);ctx.fillStyle='#fff';ctx.fillRect(cx-1,cy+12,2,22);ctx.beginPath();ctx.arc(cx,cy,14,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.arc(cx,cy,12,0,Math.PI*2);ctx.fillStyle='#f2a9c8';ctx.fill();ctx.strokeStyle='#fff2fa';ctx.lineWidth=3;ctx.beginPath();for(let a=0;a<Math.PI*4;a+=.16){const rad=a/1.13;const xx=cx+Math.cos(a)*rad,yy=cy+Math.sin(a)*rad;if(a===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)}ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(cx-7,cy-8,4,3)}
+function drawBridge(o){const x=Math.round(o.x),y=o.y,w=o.w;ctx.fillStyle='#829fc8';ctx.fillRect(x,y+31,w,15);ctx.fillStyle='#c5d9ee';ctx.fillRect(x,y+31,w,7);ctx.fillStyle='#fff';ctx.fillRect(x,y+30,w,3);ctx.fillStyle='#a0b8db';ctx.fillRect(x,y+3,w,6);for(let p=0;p<w;p+=22){ctx.fillRect(x+p,y+6,5,26);ctx.fillStyle='#f0f5ff';ctx.fillRect(x+p+1,y+10,2,17);ctx.fillStyle='#a0b8db'}ctx.fillRect(x+w-5,y+6,5,26);ctx.fillStyle='#718bb7';ctx.fillRect(x+1,y+43,w-2,3)}
+function drawSpike(o){const x=Math.round(o.x),y=o.y,w=o.w;ctx.fillStyle='#b7c4e7';ctx.fillRect(x,GROUND-5,w,5);for(let p=0;p<2;p++){const px=x+p*w/2;ctx.beginPath();ctx.moveTo(px,GROUND-5);ctx.lineTo(px+w/4,y);ctx.lineTo(px+w/2,GROUND-5);ctx.closePath();ctx.fillStyle=p?'#a8b6dc':'#98b4dc';ctx.fill();ctx.beginPath();ctx.moveTo(px+5,GROUND-7);ctx.lineTo(px+w/4,y+7);ctx.lineTo(px+w/4,GROUND-7);ctx.closePath();ctx.fillStyle='#e7f3ff';ctx.fill()}}
+function cue(text,x,y){ctx.save();ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillStyle='#54769e';ctx.fillText(text,x,y);ctx.restore()}
+function drawItem(o){if(o.collected)return;switch(o.type){case 'candy':drawCandy(o.x,o.y);cue('+25 HP',o.x+18,o.y-6);break;case 'bridge':drawBridge(o);cue('↓ 蹲下',o.x+o.w/2,o.y-9);break;case 'spike':drawSpike(o);cue('↑ 跳躍',o.x+o.w/2,o.y-7);break;case 'cloud':drawCloud(o.x,o.y,.95);break;case 'star':drawStar(o.x,o.y,1.12);break}}
+function makeItem(type,x){const shapes={candy:{y:GROUND-39,w:36,h:39},bridge:{y:190,w:110,h:46},spike:{y:GROUND-52,w:44,h:52},cloud:{y:GROUND-31,w:53,h:31},star:{y:GROUND-29,w:28,h:29}};return {type,x,...shapes[type],passed:false,hit:false,collected:false}}
+function nextItem(){// First candy, then a repeating sequence with every third obstacle followed by a candy.
+ const types=['spike','bridge','cloud','candy','star','bridge','spike','candy','cloud','spike','bridge','candy'];return types[spawnIndex++%types.length]}
+function drawPlayer(){if(flash>0&&Math.floor(flash*14)%2===1)return;if(player.onGround&&held)crouchingGirl(player.x);else pixelGirl(player.x,player.y);if(healFlash>0){ctx.fillStyle='#5bbb9b';ctx.font='bold 17px sans-serif';ctx.fillText('+25 HP',player.x-7,player.y-12-(.7-healFlash)*20)}}
+function drawScene(){drawBackground();obstacles.forEach(drawItem);drawPlayer();ctx.fillStyle='#527fa9';ctx.font='bold 15px sans-serif';ctx.fillText('FISH  ✦  SKY RUN',20,28)}
+function overlay(title,subtitle){ctx.fillStyle='#f2f8ffdb';ctx.fillRect(205,84,390,113);ctx.strokeStyle='#a6c5e2';ctx.lineWidth=2;ctx.strokeRect(205,84,390,113);ctx.save();ctx.textAlign='center';ctx.fillStyle='#456987';ctx.font='bold 25px sans-serif';ctx.fillText(title,400,125);ctx.font='bold 16px sans-serif';ctx.fillText(subtitle,400,159);ctx.restore()}
+function drawIdle(){drawBackground();pixelGirl(105,GROUND-79);drawItem(makeItem('candy',350));drawItem(makeItem('spike',480));drawItem(makeItem('bridge',615));overlay('雲端冒險，準備出發！','↑ 跳躍・↓ 蹲下・棒棒糖補血')}
+function jump(){if(!running){startGame()}if(paused)return;if(player.onGround&&!held){player.vy=-12.2;player.onGround=false}}
+function endGame(){running=false;paused=false;setCrouch(false);cancelAnimationFrame(raf);startBtn.textContent='↻ 再玩一次';pauseBtn.disabled=true;pauseBtn.textContent='Ⅱ 暫停';if(score>best){best=score;try{localStorage.setItem('fishCloudBest',best)}catch{}bestEl.textContent=best}drawScene();overlay('生命值用完了！','本次分數：'+score+'・按再玩一次繼續');runnerStatus.textContent='冒險結束，這次獲得 '+score+' 分 ♡'}
+function step(dt){const unit=dt*60;frame+=unit;health=Math.max(0,health-HP_DRAIN*dt);flash=Math.max(0,flash-dt);healFlash=Math.max(0,healFlash-dt);
+ if(!player.onGround){player.vy+=.60*unit;player.y+=player.vy*unit;if(player.y>=GROUND-79){player.y=GROUND-79;player.vy=0;player.onGround=true}}
+ const p=playerBox();
+ for(const o of obstacles){o.x-=speed*unit;let collision={x:o.x+3,y:o.y+2,w:o.w-6,h:o.h-2};
+  if(o.type==='candy'){if(!o.collected&&intersects(p,collision)){o.collected=true;health=Math.min(100,health+CANDY_HEAL);healFlash=.7;runnerStatus.textContent='🍭 吃到棒棒糖！恢復生命值 +25'}continue}
+  if(!o.hit&&intersects(p,collision)){o.hit=true;health=Math.max(0,health-HIT_DAMAGE);flash=.7;runnerStatus.textContent='碰到障礙物，生命值 -25'}
+  if(!o.passed&&o.x+o.w<player.x){o.passed=true;if(!o.hit){score++;scoreEl.textContent=score;updateSpeed()}}
+ }
+ obstacles=obstacles.filter(o=>o.x+o.w>-30);
+ const gap=Math.max(290,speed*60*1.65);
+ const last=obstacles[obstacles.length-1];if(!last||last.x+last.w<830-gap)obstacles.push(makeItem(nextItem(),830));
+ updateHealth();if(health<=0){endGame();return false}return true
+}
+function loop(now){if(!running||paused)return;const elapsed=lastTime?Math.min(.05,(now-lastTime)/1000):1/60;lastTime=now;let remaining=elapsed;while(remaining>0){const dt=Math.min(1/60,remaining);if(!step(dt))return;remaining-=dt}drawScene();raf=requestAnimationFrame(loop)}
+function startGame(){cancelAnimationFrame(raf);running=true;paused=false;score=0;health=100;frame=0;lastTime=0;spawnIndex=0;flash=healFlash=0;shownHP=-1;updateSpeed();updateHealth();obstacles=[makeItem('candy',420),makeItem(nextItem(),770)];player.y=GROUND-79;player.vy=0;player.onGround=true;setCrouch(false);scoreEl.textContent='0';startBtn.textContent='↻ 重新開始';pauseBtn.disabled=false;pauseBtn.textContent='Ⅱ 暫停';runnerStatus.textContent='生命值會慢慢下降，記得收集棒棒糖！';canvas.focus({preventScroll:true});drawScene();raf=requestAnimationFrame(loop)}
+function pauseGame(){if(!running||paused)return;paused=true;setCrouch(false);cancelAnimationFrame(raf);pauseBtn.textContent='▶ 繼續';runnerStatus.textContent='遊戲暫停，生命值不會消耗。';drawScene();overlay('休息一下 ☁','按繼續冒險')}
+function resumeGame(){if(!running||!paused)return;paused=false;lastTime=0;pauseBtn.textContent='Ⅱ 暫停';runnerStatus.textContent='繼續冒險！';canvas.focus({preventScroll:true});raf=requestAnimationFrame(loop)}
+canvas.addEventListener('click',()=>{if(paused)resumeGame();else jump()});startBtn.addEventListener('click',startGame);pauseBtn.addEventListener('click',()=>paused?resumeGame():pauseGame());
+jumpBtn.addEventListener('click',()=>{if(paused)resumeGame();jump();canvas.focus({preventScroll:true})});
+crouchBtn.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();if(!running)startGame();if(paused)resumeGame();crouchBtn.setPointerCapture(e.pointerId);setCrouch(true)});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])crouchBtn.addEventListener(event,()=>{setCrouch(false);canvas.focus({preventScroll:true})});
+crouchBtn.addEventListener('keydown',e=>{if([' ','Enter','ArrowDown'].includes(e.key)){e.preventDefault();if(!running)startGame();if(paused)resumeGame();setCrouch(true)}});
+window.addEventListener('keyup',e=>{if(['ArrowDown',' ','Enter'].includes(e.key))setCrouch(false)});
+canvas.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown',' ','Spacebar'].includes(e.key)){e.preventDefault();if(e.repeat&&e.key!=='ArrowDown')return;if(paused)resumeGame();if(e.key==='ArrowDown'){if(!running)startGame();setCrouch(true)}else jump()}});
+window.addEventListener('blur',()=>{setCrouch(false);pauseGame()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
 const gameSection=document.getElementById('gamepage');
 if('IntersectionObserver' in window){
-  const gameObserver=new IntersectionObserver(entries=>{document.body.classList.toggle('game-in-view',entries[0].isIntersecting)}, {threshold:0});
-  gameObserver.observe(gameSection);
+ const gameObserver=new IntersectionObserver(entries=>{document.body.classList.toggle('game-in-view',entries[0].isIntersecting);if(!entries[0].isIntersecting)pauseGame()},{threshold:0});
+ gameObserver.observe(gameSection);
 }
 
 // Floating companion: drag anywhere in the viewport; a click cycles through dialogue.
