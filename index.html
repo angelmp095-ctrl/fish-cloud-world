@@ -90,6 +90,54 @@ body.game-in-view #companion{visibility:hidden}
   100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.12)}
 }
 @media(prefers-reduced-motion:reduce){#scrollBubbles{display:none}}
+
+/* Cloud-world interactive cards */
+.interact-heading{margin:0 0 4px;color:#648db3}
+.inspiration-panel{background:linear-gradient(135deg,#f5fbff,#f6efff);overflow:hidden}
+.inspiration-grid{display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.35fr);gap:22px;align-items:center}
+.fortune-art{min-height:178px;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#fff 0%,#e1efff 66%,#e6e7ff 100%);border:2px solid #fff;border-radius:20px;overflow:hidden}
+.fortune-art:before,.fortune-art:after{content:"✧";position:absolute;color:#91a9d5;font-size:26px;top:17%;left:16%;animation:fortuneTwinkle 2.6s ease-in-out infinite alternate}
+.fortune-art:after{content:"✦";left:auto;right:14%;top:65%;font-size:19px;animation-delay:.7s}
+.fortune-ticket{width:92px;height:132px;border-radius:14px 14px 22px 22px;background:linear-gradient(150deg,#fff,#e9e0fa);border:2px solid white;box-shadow:0 5px 16px #738db43d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;transform:rotate(-9deg);color:#8b94c5}
+.fortune-ticket span{font-size:34px;line-height:1}.fortune-ticket small{font-size:12px;letter-spacing:2px}
+@keyframes fortuneTwinkle{to{opacity:.35;transform:scale(.8)}}
+.fortune-result{min-height:124px;display:grid;align-content:center;gap:7px;padding:16px 17px;background:#ffffffbd;border:1px solid #fff;border-radius:16px;box-shadow:inset 0 0 0 1px #e8eefb}
+.fortune-result strong{font-size:clamp(18px,3vw,24px);color:#6285b0;letter-spacing:.5px}
+.fortune-result p{margin:0;font-size:14px;line-height:1.85;color:#5f7797}
+.fortune-result.reveal{animation:fortuneReveal .48s ease-out}
+.fortune-art.reveal .fortune-ticket{animation:ticketDraw .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes fortuneReveal{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ticketDraw{0%{transform:rotate(-9deg)}45%{transform:translateY(-12px) rotate(6deg) scale(1.07)}100%{transform:rotate(-9deg)}}
+.fortune-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px}
+.fortune-actions .action,.guest-submit{background:#dcecff;color:#42698e;border:2px solid white;min-height:44px}
+.flip-card{appearance:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;background:transparent;border:0;padding:0;text-align:left;color:inherit;font:inherit;perspective:950px;min-width:0;cursor:pointer;border-radius:17px;touch-action:manipulation}
+.flip-card.wide{grid-column:1/-1}
+.flip-inner{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;transform-style:preserve-3d;transition:transform .56s cubic-bezier(.22,.72,.27,1);min-height:140px}
+.flip-card[aria-pressed=true] .flip-inner{transform:rotateY(180deg)}
+.flip-face{grid-area:1/1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;overflow-wrap:anywhere;border:2px solid white;border-radius:17px;padding:17px 17px 14px;background:linear-gradient(140deg,#f3f9ff,#eaf2ff);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 3px 0 #d4e4f4;color:#466786}
+.flip-front{justify-content:center;position:relative}
+.flip-front b,.flip-back b{color:#587eaa;font-size:15px}
+.flip-face .flip-copy{line-height:1.75;font-size:14px}
+.flip-back{transform:rotateY(180deg);background:linear-gradient(145deg,#f6f0ff,#e8f3ff)}
+.flip-hint{font-size:11px;color:#6785a8;margin-top:auto;align-self:flex-end}
+.flip-card:focus-visible,.fortune-actions button:focus-visible,.guest-form input:focus-visible,.guest-form textarea:focus-visible,.guest-submit:focus-visible,.guest-remove:focus-visible{outline:3px solid #517fa7;outline-offset:3px}
+@media(hover:hover){.flip-card:hover .flip-face{box-shadow:0 5px 10px #7d9ec333}}
+.guestbook-panel{background:linear-gradient(140deg,#f4f9ff,#f8f3ff)}
+.guest-form{display:grid;gap:12px;margin-top:16px}
+.guest-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:#587da2}
+.guest-form input,.guest-form textarea{font:inherit;font-size:16px;color:var(--ink);border:1px solid #c4dbed;border-radius:13px;background:#ffffffee;padding:12px 14px;width:100%;min-width:0;cursor:text}
+.guest-form textarea{resize:vertical;min-height:105px;line-height:1.65}
+.guest-form .form-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.guest-submit{justify-self:start}
+.guest-status{font-size:13px;color:#577ba0;min-height:1.5em;margin:0}
+.guest-list{display:grid;gap:10px;list-style:none;padding:0;margin:16px 0 0}
+.guest-entry{background:#ffffffd9;border:1px solid #d9e7f5;border-radius:15px;padding:14px 15px;overflow-wrap:anywhere}
+.guest-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}.guest-meta strong{color:#527ba5}.guest-date{font-size:11px;color:#7995ae}
+.guest-entry p{margin:0;white-space:pre-wrap;font-size:14px;line-height:1.7}
+.guest-remove{margin-left:auto;background:transparent;color:#6b83a3;border:0;font:inherit;font-size:12px;cursor:pointer;padding:8px}
+.guest-empty[hidden]{display:none}.guest-empty{text-align:center;color:#6e89a8;font-size:14px;padding:20px 12px;border:1px dashed #c7dcee;border-radius:14px}
+@media(max-width:560px){.inspiration-grid{grid-template-columns:1fr;gap:13px}.fortune-art{min-height:155px}.fortune-ticket{height:116px;width:80px}.flip-inner{min-height:126px}.flip-card.wide{grid-column:auto}.guest-form .form-foot{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.flip-inner{transform:none!important;transition:none!important}.flip-back{transform:none;visibility:hidden}.flip-card[aria-pressed=true] .flip-front{visibility:hidden}.flip-card[aria-pressed=true] .flip-back{visibility:visible}}
 </style>
 </head>
 <body>
@@ -100,6 +148,7 @@ body.game-in-view #companion{visibility:hidden}
 <header class="header"><div class="brand">FISH'S<br>CLOUD WORLD ✦</div>
 <nav aria-label="主選單">
 <a class="navbtn" href="#home"><span>⌂</span>首頁</a>
+<a class="navbtn" href="#inspiration"><span>✦</span>靈感籤</a>
 <a class="navbtn" href="#idea"><span>✧</span>設計理念</a>
 <a class="navbtn" href="#gamepage"><span>🎮</span>遊戲互動</a>
 <a class="navbtn" href="#about"><span>♡</span>關於我</a>
@@ -118,6 +167,15 @@ body.game-in-view #companion{visibility:hidden}
 </div></div>
 <div class="panel center"><div class="eyebrow">A LITTLE NOTE</div><h2 class="title" style="font-size:25px">慢一點沒關係，花有自己的花期 ♡</h2><p class="copy">願我們都能自在地成為自己，像雲一樣自由，帶著喜歡的事物，慢慢飄向想去的地方。</p></div>
 </section>
+<section class="page" id="inspiration">
+<div class="panel inspiration-panel">
+<div class="sectiontitle"><div class="iconbox">✧</div><div><h2>每日靈感籤</h2><small>A LITTLE SKY FORTUNE</small></div></div>
+<div class="inspiration-grid">
+<div class="fortune-art" id="fortuneArt" aria-hidden="true"><div class="fortune-ticket"><span>☁</span><small>靈感籤</small><span style="font-size:20px">✦</span></div></div>
+<div>
+<div class="fortune-result" id="fortuneResult" aria-live="polite" aria-atomic="true"><strong id="fortuneTitle">今天的天空，藏著什麼靈感？</strong><p id="fortuneText">抽一張小小的籤，為今天留一份溫柔的驚喜。</p></div>
+<div class="fortune-actions"><button type="button" class="action" id="drawFortune">✧ 抽一張靈感籤</button><span class="help" id="fortuneProgress">抽完一輪前不會重複</span></div>
+</div></div></div></section>
 <section class="page" id="idea">
 <div class="panel"><div class="sectiontitle"><div class="iconbox">✧</div><div><h2>此網站的設計理念</h2><small>DESIGN CONCEPT</small></div></div>
 <h1 class="title">把我的小宇宙，放進一片天空。</h1>
@@ -140,13 +198,17 @@ body.game-in-view #companion{visibility:hidden}
 </div></section>
 <section class="page" id="about">
 <div class="panel"><div class="sectiontitle"><div class="iconbox">♡</div><div><h2>關於我</h2><small>ABOUT FISH</small></div></div>
-<div class="cards">
-<div class="card"><b>姓名・綽號</b><p>王詔瑜｜小魚・fish</p></div><div class="card"><b>生日・星座</b><p>2006.11.19｜天蠍座 ♏</p></div>
-<div class="card"><b>MBTI</b><p>INFP — 調停者</p></div><div class="card"><b>喜歡的顏色</b><p>淺藍色 🩵</p></div>
-<div class="card wide"><b>我的興趣</b><p>畫畫、跳舞、做手工，喜歡透過創作把腦海中的想法變成作品。</p></div>
-<div class="card wide"><b>喜歡的事物</b><p>大耳狗、聽音樂、看漫畫、看小說、K-POP、動漫。喜歡可愛的小物，也喜歡有故事感的角色與畫面。</p></div>
-<div class="card"><b>性格關鍵字</b><p>溫柔細膩、浪漫感性、重感情、心思豐富。</p></div><div class="card"><b>我的小宇宙</b><p>春天、雲朵、星星、花朵和夢幻的淺藍色天空。</p></div>
-<div class="card wide"><b>給自己的話</b><p>慢一點沒關係，花有自己的花期。希望自己能一直保有好奇心，勇敢創作，也好好收藏生活裡的每一份喜歡。</p></div>
+<p class="help">輕觸每張卡片，認識更多關於小魚的小秘密。</p>
+<div class="cards flip-grid">
+<button type="button" class="flip-card" aria-pressed="false" aria-label="姓名・綽號：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>姓名・綽號</b><span class="flip-copy">王詔瑜｜小魚・fish</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>小魚的雲上世界</b><span class="flip-copy">我是王詔瑜，也可以叫我小魚或 Fish。這裡是我收藏喜歡的顏色、故事和創作的地方。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card" aria-pressed="false" aria-label="生日・星座：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>生日・星座</b><span class="flip-copy">2006.11.19｜天蠍座 ♏</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>十一月的小魚</b><span class="flip-copy">我的生日是 11 月 19 日，星座是天蠍座。對我來說，每一年的生日都是重新收藏美好時光的起點。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card" aria-pressed="false" aria-label="MBTI：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>MBTI</b><span class="flip-copy">INFP — 調停者</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>溫柔的想像力</b><span class="flip-copy">INFP 讓我想到細膩的感受、豐富的想像力，以及對自己在意的事物保有真誠和熱情。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card" aria-pressed="false" aria-label="喜歡的顏色：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>喜歡的顏色</b><span class="flip-copy">淺藍色 🩵</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>屬於我的天空藍</b><span class="flip-copy">淺藍色讓人聯想到晴天、白雲與安靜的空氣；也是這個網站以柔和天空色調作為主色的原因。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card wide" aria-pressed="false" aria-label="我的興趣：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>我的興趣</b><span class="flip-copy">畫畫、跳舞、做手工</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>把靈感變成作品</b><span class="flip-copy">我喜歡畫畫時把腦海的想像變成畫面，跳舞時跟著節奏表達自己，也喜歡透過手工將一點一滴的創意變成可以珍藏的小物。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card wide" aria-pressed="false" aria-label="喜歡的事物：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>喜歡的事物</b><span class="flip-copy">大耳狗、音樂、漫畫、小說、K-POP、動漫</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>收藏可愛與故事</b><span class="flip-copy">從大耳狗的可愛，到音樂帶來的情緒，以及漫畫、小說和動漫裡不同角色的故事，都是我喜歡探索的世界。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card" aria-pressed="false" aria-label="性格關鍵字：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>性格關鍵字</b><span class="flip-copy">溫柔細膩、浪漫感性、重感情、心思豐富</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>感受生活的小細節</b><span class="flip-copy">我喜歡留意日常中容易被忽略的小事，也珍惜與人之間的情感連結。那些細微的美好，都是這片小宇宙的一部分。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card" aria-pressed="false" aria-label="我的小宇宙：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>我的小宇宙</b><span class="flip-copy">春天、雲朵、星星、花朵和夢幻的淺藍色天空</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>在雲端收集春天</b><span class="flip-copy">柔軟的雲、閃閃發亮的星星與春天的花朵，是這個夢幻天空世界的靈感來源。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
+<button type="button" class="flip-card wide" aria-pressed="false" aria-label="給自己的話：點擊翻面"><span class="flip-inner"><span class="flip-face flip-front" aria-hidden="false"><b>給自己的話</b><span class="flip-copy">慢一點沒關係，花有自己的花期。</span><span class="flip-hint">點擊翻面 ↻</span></span><span class="flip-face flip-back" aria-hidden="true"><b>給未來的自己</b><span class="flip-copy">希望自己能一直保有好奇心、勇敢創作，也能接受自己的步調。慢慢走，慢慢長大，好好收藏生活裡每一份喜歡。</span><span class="flip-hint">↶ 翻回正面</span></span></span></button>
 </div></div></section>
 <section class="page" id="contact">
 <div class="panel"><div class="sectiontitle"><div class="iconbox">✉</div><div><h2>聯繫方式</h2><small>LET'S KEEP IN TOUCH</small></div></div>
@@ -156,6 +218,19 @@ body.game-in-view #companion{visibility:hidden}
 <div class="contact"><span class="ci">✉️</span><div><small>EMAIL</small><a href="mailto:angelmp095@gmail.com">angelmp095@gmail.com</a></div></div>
 <div class="contact"><span class="ci">💬</span><div><small>LINE</small><a href="https://line.me/ti/p/~angel01119" target="_blank" rel="noopener">angel01119</a></div>
 <div class="contact"><span class="ci">📷</span><div><small>INSTAGRAM</small><a href="https://www.instagram.com/fish_951119/" target="_blank" rel="noopener">@fish_951119</a></div></div>
+</div>
+<div class="panel guestbook-panel" id="guestbook">
+<div class="sectiontitle"><div class="iconbox">♡</div><div><h2>雲端留言板</h2><small>LEAVE A LITTLE NOTE</small></div></div>
+<p class="copy">在雲朵裡留一張小紙條吧！</p>
+<p class="help">不用登入。留言只會儲存在此瀏覽器，不會公開、傳送給小魚或同步到其他裝置。</p>
+<form id="guestForm" class="guest-form">
+<label>暱稱（選填）<input id="guestName" maxlength="30" placeholder="雲端旅人" autocomplete="nickname"></label>
+<label>想說的話<textarea id="guestMessage" maxlength="300" required placeholder="今天想留下什麼呢？"></textarea></label>
+<div class="form-foot"><span class="help" id="guestCount">0 / 300</span><button type="submit" class="action guest-submit">♡ 留下小紙條</button></div>
+<p id="guestStatus" class="guest-status" role="status"></p>
+</form>
+<ul id="guestList" class="guest-list" aria-label="此裝置的留言"></ul>
+<p id="guestEmpty" class="guest-empty">這片雲還是空白的，留下第一張小紙條吧 ☁</p>
 </div>
 <div class="panel center" style="margin-top:20px;background:#eef7ff"><div class="eyebrow">THANK YOU</div><h2 class="title" style="font-size:25px">期待在雲端與你相遇 ☁️</h2><p class="copy">Have a lovely day!</p></div>
 </div></section>
@@ -238,6 +313,68 @@ const cursor=document.getElementById('starCursor');document.addEventListener('mo
   if(Math.abs(delta)>=1)wake(delta>0?1:-1);
  },{passive:true});
 })();
+
+// Daily inspiration: a shuffled deck; no repeats until all cards have been drawn.
+(()=>{
+ const cards=[
+ ['雲朵的步調','今天不必追著時間跑，留五分鐘看天空。'],
+ ['藍色小瞬間','找一個你喜歡的藍色物件，拍下它。'],
+ ['花有自己的花期','不要拿別人的進度衡量自己。你有自己的節奏。'],
+ ['小小創作','用三個色塊畫出今天的心情，不需要畫得完美。'],
+ ['星光寄語','寫下三件今天值得感謝的小事。'],
+ ['春日散步','找一處能看見綠色的地方，停下來深呼吸。'],
+ ['靈感拼貼','收集三張喜歡的色彩或圖案，做一張迷你拼貼。'],
+ ['月亮的信','寫一句想對未來的自己說的話。'],
+ ['雲端音符','挑一首喜歡的歌，留心聽見最喜歡的那一段。'],
+ ['勇敢試一次','今天做一件平常有點猶豫的小事。'],
+ ['溫柔的留白','把不緊急的事先放一放，給自己一點空間。'],
+ ['收藏日常','記下一個平凡卻溫暖的瞬間。'],
+ ['小魚的想像','如果今天是一朵雲，你會替它取什麼名字？'],
+ ['柔軟的心','對自己說一句像對好朋友說的鼓勵。'],
+ ['一筆一畫','隨手畫一個小星星，再慢慢把它變成一幅圖。'],
+ ['口袋裡的陽光','把最喜歡的照片設為今天的小小提醒。'],
+ ['新的視角','從不同角度觀察一件熟悉的東西。'],
+ ['心情色卡','選兩個能代表現在心情的顏色。'],
+ ['讓故事開始','用「有一天，一朵雲」寫下三句小故事。'],
+ ['微小的冒險','走一條平常不會走的路，看看有什麼新發現。'],
+ ['晴天備忘錄','列出一件期待的事，替它安排一點時間。'],
+ ['手作魔法','用手邊的紙做出一個小小形狀，送給自己。'],
+ ['把星星串起來','想想最近的努力，為自己承認一個進步。'],
+ ['慢慢發亮','不需要今天就做到最好，只要比昨天多一點勇氣。'],
+ ['一朵想像的花','替心情想像一種花，幫它取一個名字。'],
+ ['小小的善意','把一句真心的稱讚送給你在意的人。'],
+ ['故事的轉角','翻開一本書，記下讓你有感覺的一個想法。'],
+ ['自由的節奏','跟著喜歡的節奏動一動，不需要任何標準動作。'],
+ ['今日的寶物','挑一件有回憶的小物，想想它對你的意義。'],
+ ['夢幻色彩','把淺藍、淡紫和白色組合成你自己的配色。'],
+ ['給自己放個假','允許自己認真休息，靈感也需要空間。'],
+ ['下一個小願望','寫下一個能在本週實現的小願望。'],
+ ['星砂收集者','注意一處窗邊的光影，把它記錄下來。'],
+ ['雲上郵差','傳一句問候給你想念的人。'],
+ ['好奇心的地圖','想出一個今天想知道答案的問題。'],
+ ['夢想的種子','把想做的創作拆成一個今天能完成的小步驟。']
+ ];
+ const key='fishInspirationDeckV1';let remaining=[],last=-1;
+ function shuffle(){remaining=Array.from({length:cards.length},(_,i)=>i);for(let i=remaining.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[remaining[i],remaining[j]]=[remaining[j],remaining[i]]}if(remaining.at(-1)===last)[remaining[0],remaining[remaining.length-1]]=[remaining[remaining.length-1],remaining[0]]}
+ try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old&&Array.isArray(old.remaining)&&old.remaining.every(n=>Number.isInteger(n)&&n>=0&&n<cards.length)&&new Set(old.remaining).size===old.remaining.length){remaining=old.remaining;last=Number.isInteger(old.last)?old.last:-1}}catch{}
+ const title=document.getElementById('fortuneTitle'),body=document.getElementById('fortuneText'),progress=document.getElementById('fortuneProgress'),result=document.getElementById('fortuneResult'),art=document.getElementById('fortuneArt'),button=document.getElementById('drawFortune');
+ function reveal(){for(const node of [result,art]){node.classList.remove('reveal');void node.offsetWidth;node.classList.add('reveal')}}
+ button.addEventListener('click',()=>{if(!remaining.length)shuffle();last=remaining.pop();title.textContent=cards[last][0];body.textContent=cards[last][1];progress.textContent=remaining.length?'本輪還有 '+remaining.length+' 張不同靈感籤':'已抽完一輪，下次重新洗牌';button.textContent='✧ 再抽一張';try{localStorage.setItem(key,JSON.stringify({remaining,last}))}catch{}reveal()});
+})();
+// Touch and keyboard accessible flip cards.
+document.querySelectorAll('.flip-card').forEach(card=>card.addEventListener('click',()=>{const flipped=card.getAttribute('aria-pressed')!=='true';card.setAttribute('aria-pressed',String(flipped));card.querySelector('.flip-front').setAttribute('aria-hidden',String(flipped));card.querySelector('.flip-back').setAttribute('aria-hidden',String(!flipped));const face=card.querySelector(flipped?'.flip-back':'.flip-front');card.setAttribute('aria-label',face.querySelector('b').textContent+'：'+face.querySelector('.flip-copy').textContent+(flipped?'。點擊翻回正面':'。點擊翻面'))}));
+// Device-local guestbook. Text is rendered through textContent, never HTML.
+(()=>{
+ const key='fishCloudGuestbookV1',form=document.getElementById('guestForm'),name=document.getElementById('guestName'),message=document.getElementById('guestMessage'),list=document.getElementById('guestList'),empty=document.getElementById('guestEmpty'),status=document.getElementById('guestStatus'),count=document.getElementById('guestCount');
+ let entries=[],usable=true;
+ try{const saved=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(saved))entries=saved.filter(x=>x&&typeof x.name==='string'&&typeof x.message==='string'&&typeof x.id==='string'&&Number.isFinite(x.time)).slice(0,100)}catch{usable=false}
+ function save(next){try{localStorage.setItem(key,JSON.stringify(next));return true}catch{return false}}
+ function render(){list.replaceChildren();empty.hidden=entries.length>0;for(const entry of entries){const li=document.createElement('li');li.className='guest-entry';const meta=document.createElement('div');meta.className='guest-meta';const who=document.createElement('strong');who.textContent=entry.name;const time=document.createElement('time');time.className='guest-date';time.dateTime=new Date(entry.time).toISOString();time.textContent=new Intl.DateTimeFormat('zh-TW',{dateStyle:'medium',timeStyle:'short'}).format(new Date(entry.time));const remove=document.createElement('button');remove.type='button';remove.className='guest-remove';remove.textContent='刪除';remove.setAttribute('aria-label','刪除此留言');remove.addEventListener('click',()=>{if(!confirm('確定要刪除這張小紙條？'))return;const next=entries.filter(x=>x.id!==entry.id);if(!save(next)){status.textContent='無法儲存變更，請檢查瀏覽器儲存設定。';return}entries=next;render();status.textContent='已刪除此留言。'});meta.append(who,time,remove);const text=document.createElement('p');text.textContent=entry.message;li.append(meta,text);list.append(li)}}
+ message.addEventListener('input',()=>{count.textContent=message.value.length+' / 300';message.setCustomValidity('')});
+ form.addEventListener('submit',e=>{e.preventDefault();const text=message.value.trim();if(!text){message.setCustomValidity('請先寫下一點想說的話。');message.reportValidity();return}if(entries.length>=100){status.textContent='此裝置的留言已達 100 則，請先刪除一則。';return}const next=[{id:Date.now()+'-'+Math.random().toString(36).slice(2),name:name.value.trim().slice(0,30)||'雲端旅人',message:text.slice(0,300),time:Date.now()},...entries];if(!save(next)){status.textContent='瀏覽器無法儲存留言，請檢查儲存空間或隱私設定。';return}entries=next;render();form.reset();count.textContent='0 / 300';status.textContent='小紙條已儲存在這個裝置 ♡'});
+ render();if(!usable)status.textContent='讀取本機留言時發生問題。';
+})();
+
 // Single-page navigation uses native anchor links.
 // game
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
