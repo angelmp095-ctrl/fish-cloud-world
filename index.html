@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fish's cloud world｜小魚的雲上世界</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Press+Start+2P&display=swap');
+:root{--blue:#6f9fc9;--ink:#466786;--pale:#f2f8ff;--line:#d6e8f8;--pink:#f5e8f2;--lav:#e9e9ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:'Noto Sans TC',sans-serif;background:linear-gradient(180deg,#a9d2f2,#d9edff 50%,#f7faff);overflow-x:hidden;cursor:none}
+#starCursor{position:fixed;z-index:9999;pointer-events:none;font-size:23px;color:#fff4a8;text-shadow:0 0 5px #679ac8,2px 2px #739dc5;transform:translate(-50%,-50%);transition:transform .06s linear}
+.sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:linear-gradient(#a9d2f2,#d9edff 65%,#f7faff)}
+.sun{position:absolute;right:12%;top:12%;width:70px;height:70px;background:#fff0c2;box-shadow:0 0 0 9px #fff8d955,0 0 55px #fff3c6}
+.cloud{position:absolute;width:150px;height:38px;background:#fff;opacity:.9;filter:drop-shadow(0 7px 0 #91b9dc66);animation:float linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff}.cloud:before{width:58px;height:35px;left:20px;top:-20px}.cloud:after{width:65px;height:45px;left:68px;top:-29px}
+.c1{top:15%;left:-180px;animation-duration:48s;transform:scale(1.2)}.c2{top:35%;left:-180px;animation-duration:63s;animation-delay:-20s;transform:scale(.75)}.c3{top:60%;left:-180px;animation-duration:56s;animation-delay:-9s;transform:scale(1.25)}.c4{top:82%;left:-180px;animation-duration:74s;animation-delay:-43s;transform:scale(.8)}.c5{top:6%;left:-180px;animation-duration:82s;animation-delay:-52s;transform:scale(.65)}
+@keyframes float{to{translate:calc(100vw + 380px) 0}}
+.twinkle{position:absolute;color:#fff7c8;text-shadow:2px 2px #8bb3d5;animation:blink 2s steps(2) infinite}.t1{left:13%;top:25%;font-size:24px}.t2{right:13%;top:48%;font-size:20px;animation-delay:.8s}.t3{left:60%;top:10%;font-size:18px;animation-delay:1.3s}@keyframes blink{50%{opacity:.3;transform:scale(.75)}}
+.shell{width:min(1050px,93%);margin:auto;padding:24px 0 55px}.header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.brand{font:10px 'Press Start 2P';line-height:1.8;color:#fff;text-shadow:2px 2px #6d9ac1}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.navbtn,.action{border:2px solid white;background:#ffffffc9;color:#587fa4;padding:10px 14px;border-radius:14px;font-weight:800;box-shadow:0 4px 0 #9fc1df;cursor:none;transition:.2s}.navbtn:hover,.navbtn.active,.action:hover{background:#fff;transform:translateY(-2px)}.navbtn.active{color:#fff;background:#78a8d1}.navbtn span{margin-right:5px}
+main{min-height:68vh}.page{display:none;animation:appear .35s ease}.page.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{background:#ffffffd9;border:3px solid #fff;border-radius:26px;padding:clamp(20px,4vw,36px);box-shadow:0 14px 35px #638db52a;margin:18px 0;position:relative;overflow:hidden}.panel:after{content:"";position:absolute;inset:8px;border:1px dashed #b7d2e9;border-radius:19px;pointer-events:none}
+.eyebrow{font:9px 'Press Start 2P';color:#9bb8d2;letter-spacing:1px;line-height:2}.title{font-size:clamp(28px,5vw,46px);color:#5b89b2;margin:10px 0 8px;letter-spacing:2px}.subtitle{color:#87a7c4;letter-spacing:2px;font-weight:600}.copy{line-height:2;font-size:15px;color:#607e9d;max-width:720px}.center{text-align:center}.center .copy{margin:14px auto}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:25px;align-items:center;min-height:430px}.pixel-frame{background:#e9f5ff;border:4px solid white;box-shadow:0 7px 0 #a9c9e4;border-radius:24px;padding:20px;display:grid;place-items:center;min-height:300px}.girl{width:min(240px,80%);height:auto;image-rendering:pixelated;filter:drop-shadow(4px 6px 0 #9cb9d4)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.pill{background:#eaf4ff;border:1px solid white;border-radius:999px;padding:7px 13px;font-size:12px;color:#6d91b2}
+.sectiontitle{display:flex;align-items:center;gap:12px;margin-bottom:17px}.iconbox{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#e8f3ff;border:1px solid white;font-size:21px}.sectiontitle h2{margin:0;color:#5b89b2;font-size:22px}.sectiontitle small{display:block;font:8px 'Press Start 2P';color:#9bb8d2;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card{background:#f0f7ff;border:1px solid white;border-radius:17px;padding:17px;line-height:1.9}.card b{color:#648db3;display:block;margin-bottom:5px}.card p{margin:0;font-size:14px;color:#708da9}.card.wide{grid-column:1/-1}
+.palette{display:flex;align-items:center;gap:13px;background:#f1f7ff;border-radius:16px;padding:15px}.swatch{width:40px;height:40px;background:#b9dcf7;border:3px solid white;box-shadow:0 2px 5px #7899b6;border-radius:12px}
+.gamebox{background:linear-gradient(#d9edff,#f4f9ff);border:3px solid white;border-radius:20px;padding:12px;box-shadow:inset 0 0 0 1px #b9d5ee}
+#game{width:100%;height:auto;display:block;border-radius:13px;background:linear-gradient(#b8daf5,#edf7ff);image-rendering:pixelated}
+.gamebar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.score{font-weight:800;color:#5b89b2}.action{padding:9px 16px}.help{font-size:13px;line-height:1.9;color:#7694b1}.touchkeys{display:none;gap:10px;justify-content:center;margin-top:10px}.touchkeys button{border:2px solid white;background:#e7f2ff;color:#5b89b2;padding:12px 22px;border-radius:12px;font-weight:800}
+.contactgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.contact{background:#f1f7ff;border:1px solid white;border-radius:16px;padding:17px;display:flex;gap:12px;align-items:center;min-width:0}.contact .ci{font-size:24px}.contact small{display:block;color:#9ab4cb;font-size:11px}.contact a{color:#527fa9;text-decoration:none;font-weight:700;overflow-wrap:anywhere}.contact a:hover{text-decoration:underline}
+.footer{text-align:center;color:#83a3c0;font-size:12px;padding:20px;line-height:2}.footer b{color:#e5a9c8}
+
+/* cloud cluster profile portrait */
+.cloud-avatar{background:linear-gradient(145deg,#eaf7ff,#d6ebff);position:relative;overflow:hidden}
+.cloud-avatar-art{position:relative;width:230px;height:220px;max-width:100%;display:block}
+.cloud-avatar-art span,.cloud-avatar-art b{position:absolute;color:#fff;text-shadow:3px 3px #b4d3ed, -2px -2px #fff;line-height:1}
+.cloud-avatar-art span:nth-child(1){font-size:94px;left:48px;top:50px}.cloud-avatar-art span:nth-child(2){font-size:78px;left:0;top:94px}.cloud-avatar-art span:nth-child(3){font-size:82px;right:0;top:91px}.cloud-avatar-art span:nth-child(4){font-size:68px;left:52px;top:7px}.cloud-avatar-art span:nth-child(5){font-size:66px;right:25px;top:25px}.cloud-avatar-art span:nth-child(6){font-size:75px;left:79px;bottom:0}.cloud-avatar-art b{font-size:55px;left:85px;top:92px;color:#fdfefe}.cloud-avatar-art i{position:absolute;right:25px;top:8px;color:#fff1a9;font-style:normal;font-size:27px;text-shadow:2px 2px #8eb6d8}.cloud-avatar-caption{position:absolute;bottom:17px;font:8px 'Press Start 2P';color:#8eb1d0;letter-spacing:1px}
+/* draggable pixel companion */
+#companion{position:fixed;z-index:1000;left:calc(100% - 145px);top:calc(100% - 220px);width:130px;touch-action:none;user-select:none;cursor:grab}
+#companion.dragging{cursor:grabbing}#companionSprite{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;outline:none;cursor:inherit}
+#companionSprite svg{width:100px;height:123px;image-rendering:pixelated;filter:drop-shadow(3px 5px 0 #86a9c9aa);pointer-events:none;animation:buddyBob 2.2s ease-in-out infinite}
+@keyframes buddyBob{50%{transform:translateY(-7px)}}
+.companion-hint{font-size:10px;color:#5c84a8;background:#ffffffdf;border:1px solid white;border-radius:999px;padding:4px 9px;margin-top:-2px;box-shadow:0 2px 0 #a9c8e2}
+#speech{position:absolute;bottom:145px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(230px,70vw);background:#fff;border:2px solid #a9cce9;border-radius:15px;padding:10px 13px;color:#587fa4;font-size:12px;line-height:1.6;text-align:center;box-shadow:0 5px 0 #a9c8e2;opacity:0;visibility:hidden;transition:opacity .18s;pointer-events:none}
+#speech:after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid #a9cce9;border-bottom:2px solid #a9cce9;transform:translateX(-50%) rotate(45deg)}
+#speech.show{opacity:1;visibility:visible}
+@media(max-width:720px){#companion{width:100px;left:calc(100% - 110px);top:calc(100% - 175px)}#companionSprite svg{width:78px;height:96px}#speech{bottom:116px}}
+
+@media(max-width:720px){body{cursor:auto}.header{flex-direction:column;align-items:center}.navbtn,.action{cursor:pointer}.hero{grid-template-columns:1fr}.pixel-frame{min-height:240px}.cards,.contactgrid{grid-template-columns:1fr}.card.wide{grid-column:auto}.touchkeys{display:flex}#starCursor{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+
+@media (max-width: 900px) {
+  .header{flex-direction:column;align-items:center}
+  .navbtn,.action,.touchkeys button{min-height:44px}
+  .hero{min-height:auto}
+  .copy,.help{overflow-wrap:anywhere}
+}
+@media (pointer:coarse), (hover:none) {
+  body,.navbtn,.action{cursor:auto}
+  #starCursor{display:none}
+  .touchkeys{display:flex}
+  .touchkeys button{min-height:48px;touch-action:manipulation;font-size:16px}
+  #game{touch-action:manipulation}
+}
+@media (max-width:480px) {
+  .shell{width:94%;padding-top:16px}
+  .panel{padding:20px 16px}
+  nav{gap:7px;width:100%}
+  .navbtn{font-size:14px;padding:9px 11px}
+  .gamebox{padding:5px}
+  .touchkeys button{flex:1;padding:12px}
+  .gamebar .action{min-height:44px}
+  .cloud-avatar-art{transform:scale(.9)}
+}
+#companionSprite:focus-visible,.navbtn:focus-visible,.action:focus-visible,.touchkeys button:focus-visible{outline:3px solid #517fa7;outline-offset:3px}
+body:has(#gamepage.active) #companion{visibility:hidden}
+</style>
+</head>
+<body>
+<div id="starCursor">✦</div>
+<div class="sky"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div><div class="cloud c5"></div><span class="twinkle t1">✦</span><span class="twinkle t2">✧</span><span class="twinkle t3">✦</span></div>
+<div class="shell">
+<header class="header"><div class="brand">FISH'S<br>CLOUD WORLD ✦</div>
+<nav aria-label="主選單">
+<button class="navbtn active" data-page="home"><span>⌂</span>首頁</button>
+<button class="navbtn" data-page="idea"><span>✧</span>設計理念</button>
+<button class="navbtn" data-page="gamepage"><span>🎮</span>遊戲互動</button>
+<button class="navbtn" data-page="about"><span>♡</span>關於我</button>
+<button class="navbtn" data-page="contact"><span>✉</span>聯繫方式</button>
+</nav></header>
+<main>
+<section class="page active" id="home">
+<div class="panel hero">
+<div class="pixel-frame cloud-avatar" aria-label="由許多像素雲朵組成的大頭貼">
+<div class="cloud-avatar-art"><span>☁</span><span>☁</span><span>☁</span><span>☁</span><span>☁</span><span>☁</span><i>✦</i><b>☁</b></div>
+<div class="cloud-avatar-caption">A SKY FULL OF CLOUDS</div>
+</div>
+<div><div class="eyebrow">WELCOME TO MY LITTLE SKY</div><h1 class="title">嗨！我是小魚</h1><div class="subtitle">王詔瑜　・　Fish</div>
+<p class="copy">歡迎來到我的雲上小世界！這裡有我喜歡的顏色、音樂、故事和創作，也收藏著日常裡那些閃閃發亮的小事。希望你能在這片天空裡，慢慢認識我。☁️</p>
+<div class="pills"><span class="pill">🩵 淺藍色</span><span class="pill">☁️ 雲朵收藏家</span><span class="pill">🎨 手作與創作</span><span class="pill">✦ INFP</span></div>
+</div></div>
+<div class="panel center"><div class="eyebrow">A LITTLE NOTE</div><h2 class="title" style="font-size:25px">慢一點沒關係，花有自己的花期 ♡</h2><p class="copy">願我們都能自在地成為自己，像雲一樣自由，帶著喜歡的事物，慢慢飄向想去的地方。</p></div>
+</section>
+<section class="page" id="idea">
+<div class="panel"><div class="sectiontitle"><div class="iconbox">✧</div><div><h2>此網站的設計理念</h2><small>DESIGN CONCEPT</small></div></div>
+<h1 class="title">把我的小宇宙，放進一片天空。</h1>
+<p class="copy">網站以「雲上天空」作為主要發想，將天空、雲朵、星星與像素美學結合，打造像遊戲世界般可探索的個人介紹空間。希望每個分頁都像一朵不同形狀的雲，帶領訪客認識不同面向的小魚。</p>
+<div class="cards">
+<div class="card"><b>☁️ 雲朵天空</b><p>以淺藍漸層和飄動雲層營造輕柔、自由的氛圍。</p></div>
+<div class="card"><b>✦ 像素風格</b><p>使用像素感圖像與星星元素，加入童趣和遊戲感。</p></div>
+<div class="card"><b>🩵 專屬配色</b><p>以淺藍、白色和淡紫色為主，呈現清新、溫柔的視覺感受。</p></div>
+<div class="card"><b>♡ 個人情感</b><p>將創作、音樂、故事與喜歡的小物融入內容，讓網站不只是資料列表。</p></div>
+</div></div>
+<div class="panel"><div class="sectiontitle"><div class="iconbox">🎨</div><div><h2>視覺關鍵字</h2><small>VISUAL KEYWORDS</small></div></div><div class="palette"><span class="swatch"></span><div><b>天空淺藍</b><div class="help">清新、溫柔、安靜而浪漫</div></div></div><div class="pills"><span class="pill">Pixel Art</span><span class="pill">Dreamy Sky</span><span class="pill">Floating Clouds</span><span class="pill">Starry Details</span><span class="pill">Soft & Sweet</span></div></div>
+</section>
+<section class="page" id="gamepage">
+<div class="panel"><div class="sectiontitle"><div class="iconbox">🎮</div><div><h2>雲朵跳跳樂</h2><small>CLOUD HOP ADVENTURE</small></div></div>
+<p class="copy">陪小魚一起在天空冒險！跳過迎面而來的雲朵和星星，看看你能得到幾分。碰到障礙物就會結束遊戲，按重新開始再挑戰一次吧！</p>
+<div class="gamebox"><canvas id="game" width="800" height="310" aria-label="像素風跳躍遊戲"></canvas></div>
+<div class="gamebar"><div class="score">⭐ 分數：<span id="score">0</span>　｜　最高紀錄：<span id="best">0</span>　｜　速度：<span id="speed">1.0×</span></div><button class="action" id="start">▶ 開始遊戲</button></div>
+<p class="help">⌨️ 鍵盤操作：按「↑」或「↓」都可以跳躍，也可以按空白鍵。手機及平板可使用下方按鈕，或輕觸遊戲畫面。每獲得 1 分，雲朵與星星就會加速，努力刷新紀錄！</p>
+<div class="touchkeys"><button id="jumpUp">↑ 跳躍</button><button id="jumpDown">↓ 跳躍</button></div>
+</div></section>
+<section class="page" id="about">
+<div class="panel"><div class="sectiontitle"><div class="iconbox">♡</div><div><h2>關於我</h2><small>ABOUT FISH</small></div></div>
+<div class="cards">
+<div class="card"><b>姓名・綽號</b><p>王詔瑜｜小魚・fish</p></div><div class="card"><b>生日・星座</b><p>2006.11.19｜天蠍座 ♏</p></div>
+<div class="card"><b>MBTI</b><p>INFP — 調停者</p></div><div class="card"><b>喜歡的顏色</b><p>淺藍色 🩵</p></div>
+<div class="card wide"><b>我的興趣</b><p>畫畫、跳舞、做手工，喜歡透過創作把腦海中的想法變成作品。</p></div>
+<div class="card wide"><b>喜歡的事物</b><p>大耳狗、聽音樂、看漫畫、看小說、K-POP、動漫。喜歡可愛的小物，也喜歡有故事感的角色與畫面。</p></div>
+<div class="card"><b>性格關鍵字</b><p>溫柔細膩、浪漫感性、重感情、心思豐富。</p></div><div class="card"><b>我的小宇宙</b><p>春天、雲朵、星星、花朵和夢幻的淺藍色天空。</p></div>
+<div class="card wide"><b>給自己的話</b><p>慢一點沒關係，花有自己的花期。希望自己能一直保有好奇心，勇敢創作，也好好收藏生活裡的每一份喜歡。</p></div>
+</div></div></section>
+<section class="page" id="contact">
+<div class="panel"><div class="sectiontitle"><div class="iconbox">✉</div><div><h2>聯繫方式</h2><small>LET'S KEEP IN TOUCH</small></div></div>
+<h1 class="title">一起交換訊息吧！</h1><p class="copy">謝謝你來到我的雲上世界。如果想認識我、分享喜歡的事物，歡迎透過以下方式聯繫我 ♡</p>
+<div class="contactgrid">
+<div class="contact"><span class="ci">☎️</span><div><small>PHONE</small><a href="tel:0928915348">0928915348</a></div></div>
+<div class="contact"><span class="ci">✉️</span><div><small>EMAIL</small><a href="mailto:angelmp095@gmail.com">angelmp095@gmail.com</a></div></div>
+<div class="contact"><span class="ci">💬</span><div><small>LINE</small><a href="https://line.me/ti/p/~angel01119" target="_blank" rel="noopener">angel01119</a></div>
+<div class="contact"><span class="ci">📷</span><div><small>INSTAGRAM</small><a href="https://www.instagram.com/fish_951119/" target="_blank" rel="noopener">@fish_951119</a></div></div>
+</div>
+<div class="panel center" style="margin-top:20px;background:#eef7ff"><div class="eyebrow">THANK YOU</div><h2 class="title" style="font-size:25px">期待在雲端與你相遇 ☁️</h2><p class="copy">Have a lovely day!</p></div>
+</div></section>
+</main>
+
+<div id="companion" aria-label="可以拖曳的小魚像素角色" title="拖曳我到喜歡的位置，點我聊天！">
+  <div id="speech" role="status">嗨！我是小魚，點我聊聊天吧！</div>
+  <div id="companionSprite" tabindex="0" role="button" aria-label="點擊小魚觸發對話">
+    <svg viewBox="0 0 220 270" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+      <path fill="#514b5d" d="M60 50h100v25h14v65h-12v48h-18v-30H75v30H57v-45H43V78h17z"/>
+      <path fill="#fff" d="M78 183h25v48H92v17H72v-13h6zM122 183h25v48h-9v17h-20v-13h6z"/>
+      <path fill="#4d5064" d="M70 243h25v8h9v11H64v-8h6zM118 243h25v8h9v11h-40v-8h6z"/>
+      <path fill="#9fc9ed" d="M88 121h44v23h16l12 43-20 14H77l-20-14 13-43h18z"/><path fill="#c6e2fa" d="M68 158h85l15 31-24 14H73l-22-14z"/><path fill="#fff" d="M54 187h116v9l-24 13H76l-22-13z"/>
+      <path fill="#f5d9d5" d="M69 137h17v34H73v-14H61v-11h8zM134 137h17v22h13v12h-24v-15h-6z"/>
+      <path fill="#f9ded8" d="M72 68h76v61H72z"/><path fill="#514b5d" d="M65 77V55h14V39h65v14h15v31h-13V69h-8v16h-8V72h-9v13h-8V72h-9v13h-8V72h-9v13h-8v-8zM65 76h12v77H65zM145 75h11v77h-11z"/>
+      <path fill="#fff" d="M83 91h13v12H83zM124 91h13v12h-13z"/><path fill="#52627b" d="M88 92h7v10h-7zM127 92h7v10h-7z"/><path fill="#efadb9" d="M76 108h12v5H76zM133 108h12v5h-12z"/><path fill="#b87585" d="M105 111h9v3h-9z"/>
+      <path fill="#a9d2f3" d="M72 53L50 39l-3 22 24 4 10-8 17 10 8-20-20-8z"/><path fill="#fff" d="M78 48h12v12H78z"/><path fill="#fff" d="M89 128h13l8 9 8-9h13l-12 17h-18z"/>
+    </svg>
+    <span class="companion-hint">拖曳我・點我</span>
+  </div>
+</div>
+
+<footer class="footer">☁️ FISH'S CLOUD WORLD ☁️<br>用一點點想像力，收藏每一天的美好。<br><b>made with ♡ by fish</b></footer>
+</div>
+<script>
+// star-shaped cursor
+const cursor=document.getElementById('starCursor');document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});document.addEventListener('mousedown',()=>cursor.textContent='✧');document.addEventListener('mouseup',()=>cursor.textContent='✦');
+// five-page navigation
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.navbtn')];
+nav.forEach(btn=>btn.addEventListener('click',()=>{nav.forEach(n=>n.classList.toggle('active',n===btn));pages.forEach(p=>p.classList.toggle('active',p.id===btn.dataset.page));window.scrollTo({top:0,behavior:'smooth'});if(btn.dataset.page==='gamepage'&&!gameStarted)drawIdle();}));
+// game
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),speedEl=document.getElementById('speed'),startBtn=document.getElementById('start');
+const BASE_SPEED=4,SPEED_PER_POINT=.4;
+let running=false,gameStarted=false,score=0,best=readBest(),frame=0,speed=BASE_SPEED,obstacles=[],raf=0;
+function updateSpeed(){speed=BASE_SPEED+score*SPEED_PER_POINT;speedEl.textContent=(speed/BASE_SPEED).toFixed(1)+"×"}
+bestEl.textContent=best;
+function readBest(){try{return Number(localStorage.getItem('fishCloudBest')||0)}catch{return 0}}
+const player={x:105,y:220,w:42,h:64,vy:0,onGround:true};
+function pixelGirl(x,y){
+ // pixel chibi girl: hair, face, blue lolita dress, white tights, mary janes
+ const r=(c,dx,dy,w,h)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x+dx),Math.round(y+dy),w,h)};
+ r('#514b5d',7,2,28,18);r('#514b5d',3,12,8,31);r('#514b5d',32,12,8,29);
+ r('#f7dcd7',9,14,25,24);r('#514b5d',7,8,29,10);r('#514b5d',9,16,5,9);r('#514b5d',17,15,7,5);r('#514b5d',26,15,7,5);
+ r('#fff',13,24,5,5);r('#53647d',15,24,3,5);r('#fff',27,24,5,5);r('#53647d',29,24,3,5);r('#e9aeba',10,31,5,3);r('#e9aeba',31,31,5,3);r('#b77d8c',21,34,5,2);
+ r('#9fc9ed',11,39,23,8);r('#c6e2fa',5,45,35,13);r('#fff',3,55,39,5);r('#fff',13,41,7,4);r('#fff',25,41,7,4);
+ r('#f7dcd7',4,41,7,13);r('#f7dcd7',34,41,7,13);
+ r('#fff',11,59,8,14);r('#fff',26,59,8,14);r('#d7e9f8',11,68,8,5);r('#d7e9f8',26,68,8,5);
+ r('#4c5064',9,72,13,7);r('#4c5064',24,72,14,7);r('#fff',12,72,7,2);r('#fff',27,72,7,2);
+ r('#a9d2f3',3,4,8,7);r('#a9d2f3',-1,1,7,5);r('#a9d2f3',9,0,7,5);r('#fff',5,3,3,3);
+}
+function drawCloud(x,y,s=1){ctx.fillStyle='#fff';ctx.fillRect(x+8*s,y+12*s,42*s,16*s);ctx.fillRect(x+18*s,y+3*s,18*s,17*s);ctx.fillRect(x+34*s,y,20*s,22*s);ctx.fillStyle='#d5e9fa';ctx.fillRect(x+10*s,y+26*s,38*s,3*s)}
+function drawStar(x,y,s=1){ctx.fillStyle='#fff1a9';ctx.fillRect(x+8*s,y,8*s,24*s);ctx.fillRect(x,y+8*s,24*s,8*s);ctx.fillRect(x+4*s,y+4*s,16*s,16*s);ctx.fillStyle='#fff';ctx.fillRect(x+8*s,y+8*s,8*s,8*s)}
+function drawBackground(){ctx.clearRect(0,0,800,310);ctx.fillStyle='#d7ecff';ctx.fillRect(0,0,800,310);ctx.fillStyle='#c6e2f8';for(let i=0;i<8;i++){let x=(i*137-frame*.35)%900;drawCloud(x,30+(i%3)*35,.55)}ctx.fillStyle='#a8cbe9';ctx.fillRect(0,276,800,34);ctx.fillStyle='#fff';for(let x=0;x<800;x+=24)ctx.fillRect(x,276,12,3);ctx.fillStyle='#8fb8dc';ctx.fillRect(0,284,800,3)}
+function drawIdle(){drawBackground();pixelGirl(105,204);drawCloud(430,214,1.3);drawStar(650,200,1.1);ctx.fillStyle='#527fa9';ctx.font='bold 18px sans-serif';ctx.fillText('按「開始遊戲」展開雲端冒險！',260,160);ctx.font='13px sans-serif';ctx.fillText('↑ / ↓ / 空白鍵：跳躍',300,185)}
+function jump(){if(!running){if(!gameStarted)startGame();return}if(player.onGround){player.vy=-13.5;player.onGround=false}}
+function addObstacle(){let star=Math.random()>.48;obstacles.push({x:830,y:star?214:225,w:star?28:62,h:star?28:35,type:star?'star':'cloud',passed:false})}
+function hit(a,b){return a.x+7<b.x+b.w-7&&a.x+a.w-7>b.x+7&&a.y+9<b.y+b.h-5&&a.y+a.h-4>b.y+5}
+function endGame(){running=false;cancelAnimationFrame(raf);startBtn.textContent='↻ 再玩一次';if(score>best){best=score;try{localStorage.setItem('fishCloudBest',best)}catch{};bestEl.textContent=best}ctx.fillStyle='#456987';ctx.font='bold 30px sans-serif';ctx.fillText('冒險結束！',320,135);ctx.font='bold 17px sans-serif';ctx.fillText('本次分數：'+score,340,168);ctx.font='14px sans-serif';ctx.fillText('按「再玩一次」繼續挑戰',300,195)}
+function loop(){if(!running)return;frame++;drawBackground();if(frame%88===0)addObstacle();player.vy+=.62;player.y+=player.vy;if(player.y>=212){player.y=212;player.vy=0;player.onGround=true}pixelGirl(player.x,player.y);
+for(let o of obstacles){o.x-=speed;if(o.type==='star')drawStar(o.x,o.y,.95);else drawCloud(o.x,o.y,.95);if(!o.passed&&o.x+o.w<player.x){o.passed=true;score++;scoreEl.textContent=score;updateSpeed()}if(hit({x:player.x,y:player.y,w:42,h:80},o)){endGame();return}}
+obstacles=obstacles.filter(o=>o.x>-100);ctx.fillStyle='#527fa9';ctx.font='bold 15px sans-serif';ctx.fillText('FISH  ✦  SKY RUN',20,28);raf=requestAnimationFrame(loop)}
+function startGame(){cancelAnimationFrame(raf);running=true;gameStarted=true;score=0;frame=0;updateSpeed();obstacles=[];player.y=212;player.vy=0;player.onGround=true;scoreEl.textContent=0;startBtn.textContent='遊戲進行中…';loop()}
+canvas.addEventListener('click',()=>{if(!running)startGame();else jump()});startBtn.addEventListener('click',startGame);document.getElementById('jumpUp').addEventListener('click',jump);document.getElementById('jumpDown').addEventListener('click',jump);
+document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown',' ','Spacebar'].includes(e.key)){if(document.getElementById('gamepage').classList.contains('active')){e.preventDefault();jump()}}});
+
+// Floating companion: drag anywhere in the viewport; a click cycles through dialogue.
+(()=>{
+ const box=document.getElementById('companion'),sprite=document.getElementById('companionSprite'),bubble=document.getElementById('speech');
+ const lines=['嗨嗨！今天也要有好心情喔 ☁️','這片天空的雲朵，是我最喜歡的收藏！','累了就休息一下，花有自己的花期。','要不要陪我去收集星星？✦','今天也一起聽喜歡的歌吧！','謝謝你來到我的小小世界 🩵','偷偷告訴你：我最喜歡淺藍色！','嘿！記得偶爾抬頭看看天空。','希望今天也有可愛的小事發生！'];
+ let idx=-1,pointer=null,startX=0,startY=0,originX=0,originY=0,moved=false,hideTimer;
+ function showLine(){idx=(idx+1)%lines.length;bubble.textContent=lines[idx];bubble.classList.add('show');clearTimeout(hideTimer);hideTimer=setTimeout(()=>bubble.classList.remove('show'),3600)}
+ box.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;pointer=e.pointerId;startX=e.clientX;startY=e.clientY;const r=box.getBoundingClientRect();originX=r.left;originY=r.top;moved=false;box.classList.add('dragging');box.setPointerCapture?.(pointer);e.preventDefault()});
+ box.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){const x=Math.max(0,Math.min(innerWidth-box.offsetWidth,originX+dx));const y=Math.max(0,Math.min(innerHeight-box.offsetHeight,originY+dy));box.style.left=x+'px';box.style.top=y+'px'}});
+ function finish(e){if(pointer!==e.pointerId)return;pointer=null;box.classList.remove('dragging');if(!moved&&e.type!=='pointercancel')showLine()}
+ window.addEventListener('resize',()=>{const r=box.getBoundingClientRect();box.style.left=Math.max(0,Math.min(innerWidth-box.offsetWidth,r.left))+'px';box.style.top=Math.max(0,Math.min(innerHeight-box.offsetHeight,r.top))+'px'})
+ box.addEventListener('pointerup',finish);box.addEventListener('pointercancel',finish);
+ sprite.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showLine()}});
+})();
+
+drawIdle();
+</script>
+</body></html>
